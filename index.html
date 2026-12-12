@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faculty E-Voting System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #e0f7ff;
+    color: #164e63;
+}
+
+header {
+    background: white;
+    text-align: center;
+    padding: 24px 16px;
+    border-bottom: 3px solid #7dd3fc;
+}
+
+header h1 {
+    color: #0284c7;
+}
+
+header p {
+    margin-top: 8px;
+    color: #64748b;
+}
+
+.container {
+    width: 92%;
+    max-width: 720px;
+    margin: 24px auto;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 5px 15px #0000000d;
+}
+
+h2 {
+    color: #0284c7;
+    margin-bottom: 14px;
+}
+
+h3 {
+    margin: 16px 0 10px;
+}
+
+p {
+    color: #64748b;
+    margin-bottom: 14px;
+    line-height: 1.5;
+}
+
+input[type=text],
+input[type=email],
+input[type=password] {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #7dd3fc;
+    border-radius: 9px;
+    margin: 8px 0 14px;
+    font-size: 1rem;
+}
+
+button {
+    padding: 12px 15px;
+    border: 0;
+    border-radius: 9px;
+    background: #38bdf8;
+    color: #164e63;
+    font-weight: bold;
+    margin: 5px 5px 5px 0;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0ea5e9;
+}
+
+.green {
+    background: #bbf7d0;
+    color: #166534;
+}
+
+.secondary {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.candidate {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    padding: 13px;
+    border-radius: 10px;
+    margin: 9px 0;
+}
+
+.candidate label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.success {
+    background: #dcfce7;
+    color: #166534;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.notice {
+    font-size: .85rem;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    padding: 12px;
+    border-radius: 9px;
+    color: #9a3412;
+    margin-top: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+th, td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #bae6fd;
+}
+
+th {
+    background: #e0f2fe;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Faculty E-Voting System</h1>
+    <p>Faculty Executive Council Election</p>
+</header>
+
+<main class="container">
+
+<!-- REGISTRATION PAGE -->
+<section id="registerPage" class="card">
+
+    <h2>Student Registration</h2>
+
+    <p>Create your student voting account.</p>
+
+    <input type="text" id="regNumber"
+           placeholder="Registration Number e.g. EDU/24/SPE/00001">
+
+    <input type="email" id="regEmail"
+           placeholder="Email Address">
+
+    <input type="password" id="regPassword"
+           placeholder="Create Password">
+
+    <button onclick="registerStudent()">
+        Create Account
+    </button>
+
+    <button class="secondary" onclick="showLogin()">
+        Already Registered? Login
+    </button>
+
+</section>
+
+<!-- LOGIN PAGE -->
+<section id="loginPage" class="card hidden">
+
+    <h2>Student Login</h2>
+
+    <input type="email" id="loginEmail"
+           placeholder="Email Address">
+
+    <input type="password" id="loginPassword"
+           placeholder="Password">
+
+    <button onclick="loginStudent()">
+        Login
+    </button>
+
+    <button class="secondary" onclick="showRegister()">
+        Create Account
+    </button>
+
+</section>
+
+<!-- VOTING PAGE -->
+<section id="votingPage" class="card hidden">
+
+    <h2>Faculty President Election</h2>
+
+    <p id="welcome"></p>
+
+    <form id="voteForm">
+
+        <h3>Choose Your President</h3>
+        
+     <div class="candidate">
+    <label style="display:block;text-align:center;">
+
+        <img src="Mohammed.jpg"
+             alt="Mohammed Nazir Abdulrahman"
+             style="width:100%;max-width:220px;height:220px;
+             object-fit:contain;border-radius:12px;">
+
+        <h3>Mohammed Nazir Abdulrahman</h3>
+
+        <input type="radio"
+               name="president"
+               value="Mohammed Nazir Abdulrahman">
+
+        Select Candidate
+
+    </label>
+</div>
+
+<div class="candidate">
+    <label style="display:block;text-align:center;">
+
+        <img src="aliyu.jpg"
+             alt="Aliyu Musa Animu"
+             style="width:100%;max-width:220px;height:220px;
+             object-fit:contain;border-radius:12px;">
+
+        <h3>Aliyu Musa Animu</h3>
+
+        <input type="radio"
+               name="president"
+               value="Aliyu Musa Animu">
+
+        Select Candidate
+
+    </label>
+</div>
+
+        <button type="button" onclick="submitVote()">
+            Submit Vote
+        </button>
+
+        <button type="button" class="secondary"
+                onclick="logout()">
+            Logout
+        </button>
+
+    </form>
+
+</section>
+
+<!-- SUCCESS PAGE -->
+<section id="successPage" class="card hidden">
+
+    <h2>Vote Submitted!</h2>
+
+    <div class="success">
+        Your vote has been submitted successfully.
+        Thank you for participating.
+    </div>
+
+    <button onclick="logout()">
+        Return Home
+    </button>
+
+</section>
+
+<!-- ADMIN LOGIN -->
+<section id="adminLoginPage" class="card hidden">
+
+    <h2>Admin Board Login</h2>
+
+    <input type="email" id="adminEmail"
+           placeholder="Admin Email">
+
+    <input type="password" id="adminPassword"
+           placeholder="Admin Password">
+
+    <button class="green" onclick="adminLogin()">
+        View Results
+    </button>
+
+    <button class="secondary" onclick="showRegister()">
+        Back
+    </button>
+
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="adminPage" class="card hidden">
+
+    <h2>Admin Board</h2>
+
+    <p>Faculty President Election Results</p>
+
+    <div id="results"></div>
+
+    <button onclick="logout()">
+        Logout
+    </button>
+
+</section>
+
+</main>
+
+<footer>
+    Faculty E-Voting System © 2026
+</footer>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+    getFirestore,
+    doc,
+    setDoc,
+    getDoc,
+    collection,
+    getDocs,
+    serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// FIREBASE CONFIGURATION
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCJ7Y8D3xz2wrrXvKf8tEc3no9ljKX7JqY",
+    authDomain: "faculty-e-voting-webs.firebaseapp.com",
+    projectId: "faculty-e-voting-webs",
+    storageBucket: "faculty-e-voting-webs.firebasestorage.app",
+    messagingSenderId: "852758087584",
+    appId: "1:852758087584:web:59895dd7a661f86b9ec6c5"
+};
+
+// INITIALIZE FIREBASE
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+// CANDIDATES
+
+const candidates = [
+    "Mohammed Nazir Abdulrahman",
+    "Aliyu Musa Animu"
+];
+
+// SHOW PAGE
+
+function showPage(id) {
+    document.querySelectorAll(".container section")
+    .forEach(section => section.classList.add("hidden"));
+
+    document.getElementById(id).classList.remove("hidden");
+}
+
+window.showLogin = () => showPage("loginPage");
+
+window.showRegister = () => showPage("registerPage");
+
+window.showAdminLogin = () => showPage("adminLoginPage");
+
+// STUDENT REGISTRATION
+
+window.registerStudent = async function() {
+
+    const regNumber = document.getElementById("regNumber")
+    .value.trim().toUpperCase();
+
+    const email = document.getElementById("regEmail")
+    .value.trim();
+
+    const password = document.getElementById("regPassword")
+    .value;
+
+    const pattern = /^EDU\/\d{2}\/[A-Z0-9]+\/\d{5}$/;
+
+    if (!pattern.test(regNumber)) {
+        alert("Use this registration number format: EDU/24/SPE/00001");
+        return;
+    }
+
+    if (!email || password.length < 6) {
+        alert("Enter a valid email and password of at least 6 characters.");
+        return;
+    }
+
+    try {
+
+        const userCredential =
+        await createUserWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        const user = userCredential.user;
+
+        await setDoc(doc(db, "students", user.uid), {
+            studentId: regNumber,
+            email: email,
+            createdAt: serverTimestamp()
+        });
+
+        alert("Account created successfully. Please login.");
+
+        await signOut(auth);
+
+        showPage("loginPage");
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+};
+
+// STUDENT LOGIN
+
+window.loginStudent = async function() {
+
+    const email = document.getElementById("loginEmail")
+    .value.trim();
+
+    const password = document.getElementById("loginPassword")
+    .value;
+
+    try {
+
+        const credential =
+        await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        const user = credential.user;
+
+        const studentRef = doc(db, "students", user.uid);
+
+        const studentSnap = await getDoc(studentRef);
+
+        if (!studentSnap.exists()) {
+            alert("Student account not found.");
+            await signOut(auth);
+            return;
+        }
+
+        const student = studentSnap.data();
+
+        document.getElementById("welcome").textContent =
+        "Welcome, " + student.studentId;
+
+        showPage("votingPage");
+
+    } catch (error) {
+
+        alert("Login failed: " + error.message);
+
+    }
+};
+
+// SUBMIT VOTE
+window.submitVote = async function() {
+
+    const selected = document.querySelector(
+        'input[name="president"]:checked'
+    );
+
+    if (!selected) {
+        alert("Please select a President candidate.");
+        return;
+    }
+
+    if (!candidates.includes(selected.value)) {
+        alert("Invalid candidate.");
+        return;
+    }
+
+    const user = auth.currentUser;
+
+    if (!user) {
+        alert("Please login first.");
+        return;
+    }
+
+    try {
+
+        const studentRef = doc(db, "students", user.uid);
+
+        const studentSnap = await getDoc(studentRef);
+
+        if (!studentSnap.exists()) {
+            alert("Student record not found.");
+            return;
+        }
+
+        const student = studentSnap.data();
+
+        const voteRef = doc(db, "votes", user.uid);
+
+        // Submit directly.
+        // Firestore rules prevent overwriting an existing vote.
+        await setDoc(voteRef, {
+            candidate: selected.value,
+            studentId: student.studentId,
+            timestamp: serverTimestamp()
+        });
+
+        document.getElementById("voteForm").reset();
+
+        showPage("successPage");
+
+    } catch (error) {
+
+        alert("Vote submission failed: " + error.message);
+
+    }
+};
+
+// ADMIN LOGIN
+
+window.adminLogin = async function() {
+
+    const email = document.getElementById("adminEmail")
+    .value.trim();
+
+    const password = document.getElementById("adminPassword")
+    .value;
+
+    try {
+
+        const credential =
+        await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        const user = credential.user;
+
+        const adminRef = doc(db, "admins", user.uid);
+
+        const adminSnap = await getDoc(adminRef);
+
+        if (!adminSnap.exists()) {
+            alert("You are not authorized as an admin.");
+            await signOut(auth);
+            return;
+        }
+
+        await renderResults();
+
+        showPage("adminPage");
+
+    } catch (error) {
+
+        alert("Admin login failed: " + error.message);
+
+    }
+};
+
+// DISPLAY RESULTS
+
+async function renderResults() {
+
+    const resultsDiv = document.getElementById("results");
+
+    resultsDiv.innerHTML = "Loading results...";
+
+    try {
+
+        const votesSnap = await getDocs(collection(db, "votes"));
+
+        let mohammedVotes = 0;
+
+        let aliyuVotes = 0;
+
+        for (const voteDoc of votesSnap.docs) {
+
+            const vote = voteDoc.data();
+
+            if (vote.candidate === "Mohammed Nazir Abdulrahman") {
+                mohammedVotes++;
+            }
+
+            if (vote.candidate === "Aliyu Musa Animu") {
+                aliyuVotes++;
+            }
+        }
+
+        resultsDiv.innerHTML = `
+            <p>Total Votes: <strong>${votesSnap.size}</strong></p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Candidate</th>
+                        <th>Votes</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Mohammed Nazir Abdulrahman</td>
+                        <td>${mohammedVotes}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Aliyu Musa Animu</td>
+                        <td>${aliyuVotes}</td>
+                    </tr>
+                </tbody>
+            </table>
+        `;
+
+    } catch (error) {
+
+        resultsDiv.innerHTML =
+        "Unable to load results: " + error.message;
+
+    }
+}
+
+// LOGOUT
+
+window.logout = async function() {
+
+    await signOut(auth);
+
+    document.getElementById("voteForm").reset();
+
+    showPage("registerPage");
+
+};
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faculty Admin Board</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #e0f7ff;
+    color: #164e63;
+}
+
+header {
+    background: white;
+    text-align: center;
+    padding: 24px;
+    border-bottom: 3px solid #7dd3fc;
+}
+
+header h1 {
+    color: #0284c7;
+}
+
+.container {
+    width: 92%;
+    max-width: 720px;
+    margin: 25px auto;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 5px 15px #0000000d;
+}
+
+h2 {
+    color: #0284c7;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #64748b;
+    margin-bottom: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #7dd3fc;
+    border-radius: 9px;
+    margin: 8px 0 14px;
+    font-size: 1rem;
+}
+
+button {
+    padding: 12px 15px;
+    border: 0;
+    border-radius: 9px;
+    background: #38bdf8;
+    color: #164e63;
+    font-weight: bold;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.green {
+    background: #bbf7d0;
+    color: #166534;
+}
+
+.hidden {
+    display: none !important;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #bae6fd;
+}
+
+th {
+    background: #e0f2fe;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Faculty E-Voting System</h1>
+    <p>Admin Board</p>
+</header>
+
+<main class="container">
+
+<section id="loginPage" class="card">
+    <h2>Administrator Login</h2>
+
+    <p>Authorized Admin Board members only.</p>
+
+    <input type="email" id="adminEmail"
+           placeholder="Admin Email">
+
+    <input type="password" id="adminPassword"
+           placeholder="Admin Password">
+
+    <button class="green" onclick="adminLogin()">
+        Login to Admin Board
+    </button>
+</section>
+
+<section id="dashboard" class="card hidden">
+    <h2>Election Results</h2>
+
+    <p>Total Votes: <strong id="totalVotes">0</strong></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Presidential Candidate</th>
+                <th>Votes</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Mohammed Nazir Abdulrahman</td>
+                <td id="mohammedVotes">0</td>
+            </tr>
+
+            <tr>
+                <td>Aliyu Musa Animu</td>
+                <td id="aliyuVotes">0</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button onclick="logout()">Logout</button>
+</section>
+
+</main>
+
+<footer>
+    Faculty E-Voting System © 2026
+</footer>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+    getFirestore,
+    doc,
+    getDoc,
+    collection,
+    getDocs
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCJ7Y8D3xz2wrrXvKf8tEc3no9ljKX7JqY",
+    authDomain: "faculty-e-voting-webs.firebaseapp.com",
+    projectId: "faculty-e-voting-webs",
+    storageBucket: "faculty-e-voting-webs.firebasestorage.app",
+    messagingSenderId: "852758087584",
+    appId: "1:852758087584:web:59895dd7a661f86b9ec6c5"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.adminLogin = async function() {
+
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    try {
+
+        const credential = await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        const user = credential.user;
+
+        const adminRef = doc(db, "admins", user.uid);
+        const adminSnap = await getDoc(adminRef);
+
+        if (!adminSnap.exists()) {
+            alert("Access denied. You are not an administrator.");
+            await signOut(auth);
+            return;
+        }
+
+        await loadResults();
+
+        document.getElementById("loginPage").classList.add("hidden");
+        document.getElementById("dashboard").classList.remove("hidden");
+
+    } catch (error) {
+        alert("Login failed: " + error.message);
+    }
+};
+
+async function loadResults() {
+
+    const votesSnap = await getDocs(collection(db, "votes"));
+
+    let mohammed = 0;
+    let aliyu = 0;
+
+    votesSnap.forEach((voteDoc) => {
+
+        const vote = voteDoc.data();
+
+        if (vote.candidate === "Mohammed Nazir Abdulrahman") {
+            mohammed++;
+        }
+
+        if (vote.candidate === "Aliyu Musa Animu") {
+            aliyu++;
+        }
+    });
+
+    document.getElementById("totalVotes").textContent = votesSnap.size;
+    document.getElementById("mohammedVotes").textContent = mohammed;
+    document.getElementById("aliyuVotes").textContent = aliyu;
+}
+
+window.logout = async function() {
+
+    await signOut(auth);
+
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("loginPage").classList.remove("hidden");
+
+    document.getElementById("adminEmail").value = "";
+    document.getElementById("adminPassword").value = "";
+};
+
+</script>
+
+</body>
+</html>
